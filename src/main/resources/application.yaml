@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: turnos-api
+  datasource:
+    url: ${TURNOS_DB_URL:jdbc:postgresql://127.0.0.1:5432/turnos}
+    username: ${TURNOS_DB_USER:turnos}
+    password: ${TURNOS_DB_PASSWORD}
+  mvc:
+    problemdetails:
+      enabled: true
+server:
+  address: ${TURNOS_BIND_ADDRESS:127.0.0.1}
+  port: ${TURNOS_PORT:8080}
