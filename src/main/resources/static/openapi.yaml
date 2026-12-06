@@ -1,0 +1,177 @@
+openapi: 3.1.0
+info:
+  title: Turnos API
+  version: 0.1.0
+  description: Reservas de salas en turnos de 30 minutos, en hora de Colombia.
+servers:
+  - url: /api/v1
+paths:
+  /resources:
+    get:
+      operationId: listResources
+      summary: Listar salas disponibles para reserva
+      responses:
+        '200':
+          description: Catálogo de salas
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Resource'
+  /resources/{resourceId}/availability:
+    get:
+      operationId: getAvailability
+      summary: Consultar los turnos libres de una sala
+      parameters:
+        - name: resourceId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: date
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: Disponibilidad en hora de Colombia
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Availability'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /reservations:
+    post:
+      operationId: createReservation
+      summary: Confirmar un turno
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateReservation'
+      responses:
+        '201':
+          description: Reserva confirmada
+          headers:
+            Location:
+              description: Ruta de consulta de la reserva
+              schema:
+                type: string
+                format: uri-reference
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reservation'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: El turno ya está reservado
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /reservations/{id}:
+    get:
+      operationId: getReservation
+      summary: Consultar una reserva confirmada
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Detalle de la reserva
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reservation'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+components:
+  responses:
+    BadRequest:
+      description: Datos inválidos o fecha u hora fuera de las reglas de reserva
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    NotFound:
+      description: La sala o la reserva indicada no existe
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+  schemas:
+    Resource:
+      type: object
+      required: [id, name]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+    Availability:
+      type: object
+      required: [resourceId, date, zone, availableStarts]
+      properties:
+        resourceId:
+          type: string
+          format: uuid
+        date:
+          type: string
+          format: date
+        zone:
+          type: string
+          const: America/Bogota
+        availableStarts:
+          type: array
+          items:
+            type: string
+            format: date-time
+    CreateReservation:
+      type: object
+      required: [resourceId, startsAt]
+      properties:
+        resourceId:
+          type: string
+          format: uuid
+        startsAt:
+          type: string
+          format: date-time
+          description: Inicio con desfase horario, en un bloque válido de 30 minutos
+    Reservation:
+      allOf:
+        - $ref: '#/components/schemas/CreateReservation'
+        - type: object
+          required: [id]
+          properties:
+            id:
+              type: string
+              format: uuid
+    Problem:
+      type: object
+      properties:
+        status:
+          type: integer
+        title:
+          type: string
+        detail:
+          type: string
+        instance:
+          type: string
