@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#132b23">
+<title>Turnos API · Portafolio</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./demo.js"></script>
+</head>
+<body>
+<a href="#contenido" class="skip">Ir al contenido</a>
+<header><div class="bar"><strong>Turnos API</strong><nav aria-label="Portafolio"><a href="../pulso-monitor/">Pulso Monitor</a><a href="https://github.com/meneses1111">GitHub</a></nav></div></header>
+<main id="contenido">
+<h1>Dos solicitudes, un turno</h1>
+<p class="lede">Demostración de concurrencia con Java, Spring Boot y PostgreSQL. Esta página reproduce una ejecución verificada con datos ficticios.</p>
+<section class="card" aria-labelledby="race-title">
+<h2 id="race-title">Reserva simultánea</h2>
+<p>Dos solicitudes intentan reservar la misma sala y hora. La restricción única en PostgreSQL decide cuál se confirma.</p>
+<div class="actions"><button id="run" type="button">Reproducir la prueba</button><span id="status" role="status"></span></div>
+<ul class="result" id="results" hidden><li>Solicitud 1 · <code>409 Conflict</code></li><li>Solicitud 2 · <code>201 Created</code></li></ul>
+</section>
+<section class="card" aria-labelledby="video-title">
+<h2 id="video-title">Grabación de la ejecución</h2>
+<video controls playsinline preload="metadata" poster="./resultado.png" aria-label="Grabación de una prueba de reserva simultánea"><source src="./turnos.webm" type="video/webm"></video>
+<p>En la grabación se consulta la única reserva confirmada y se comprueba que el turno deja de aparecer como libre.</p>
+<div class="actions"><a href="https://github.com/meneses1111/turnos-api#demo-con-postgresql">Ejecutar con Docker</a><a href="https://github.com/meneses1111/turnos-api/actions/runs/47736570489">Ver pruebas en GitHub</a></div>
+</section>
+</main>
+</body></html>

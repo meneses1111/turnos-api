@@ -1,0 +1,19 @@
+
+:root{color-scheme:light;font-family:system-ui,sans-serif;color:#172e28;background:#eef4f0;line-height:1.55}
+*{box-sizing:border-box}body{margin:0}.skip{position:absolute;top:-4rem;left:1rem}.skip:focus{top:1rem;background:#fff;padding:.65rem;z-index:1}
+header{background:#132b23;color:#f2fbf6}.bar,main{max-width:980px;margin:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+.bar{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:.65rem}
+.bar strong{font-size:1.1rem}.bar nav{display:flex;gap:1.1rem;font-size:.9rem}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}a:focus-visible,button:focus-visible{outline:3px solid #a95b32;outline-offset:4px}
+main{padding-block:clamp(1.4rem,6vw,3.6rem)}h1,h2,p{margin:0}h1{font-size:clamp(2.05rem,6vw,3.65rem);line-height:1.03;letter-spacing:-.053em;max-width:16ch}
+h2{line-height:1.2;font-size:1.25rem;letter-spacing:-.025em}.lede{max-width:65ch;margin:.9rem 0 1.4rem;color:#455d53}
+.card{background:#fff;border:1px solid #dce7df;border-radius:1rem;padding:clamp(1rem,3vw,1.65rem);margin-block:1rem;box-shadow:0 6px 22px #122b2410}
+.card p{margin:.55rem 0 0;color:#455d53}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:.85rem;margin:1rem 0 0}
+button{cursor:pointer;font:inherit;font-weight:700;color:white;background:#215e4b;border:0;border-radius:.55rem;padding:.55rem .85rem}
+button:hover{background:#184838}button:disabled{cursor:wait;opacity:.75}.result{padding:0;display:grid;gap:.5rem;list-style:none;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));margin:1rem 0 0}
+.result li{background:#eaf5ee;padding:.65rem .8rem;border-radius:.5rem;font-weight:650}.result li[data-kind="conflict"]{background:#faece4;color:#77381f}
+video,img{display:block;width:100%;height:auto;margin-top:.9rem;border-radius:.65rem;border:1px solid #dce7df;background:#edf3f1}
+small{color:#455d53}.timeline{display:grid;padding-left:1.4rem;gap:.45rem}.timeline li::marker{color:#275f49;font-weight:800}
+@media(max-width:430px){.bar nav{gap:.65rem}.card{border-radius:.75rem}}
+
+[hidden]{display:none!important}
