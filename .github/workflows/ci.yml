@@ -55,4 +55,6 @@ jobs:
           node scripts/demo-race.mjs
       - name: Apagar los contenedores de prueba
         if: always()
+        env:
+          TURNOS_DB_PASSWORD: ci-compose-turnos
         run: docker compose down
