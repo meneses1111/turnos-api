@@ -11,7 +11,7 @@
     </parent>
     <groupId>dev.portafolio</groupId>
     <artifactId>turnos-api</artifactId>
-    <version>0.1.0</version>
+    <version>0.2.0</version>
     <name>Turnos API</name>
     <description>API de reservas concurrentes para recursos compartidos</description>
     <properties>
