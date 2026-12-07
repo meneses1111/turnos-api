@@ -39,3 +39,20 @@ jobs:
           TURNOS_TEST_DB_USER: turnos
           TURNOS_TEST_DB_PASSWORD: ci-turnos
         run: ./mvnw --batch-mode --no-transfer-progress verify
+      - name: Comprobar el arranque de la demo en Docker
+        env:
+          TURNOS_DB_PASSWORD: ci-compose-turnos
+        run: |
+          docker compose up --build --detach
+          for attempt in {1..40}; do
+            if curl --fail --silent http://127.0.0.1:8088/swagger-ui/index.html >/dev/null; then
+              break
+            fi
+            sleep 2
+          done
+          curl --fail --silent http://127.0.0.1:8088/swagger-ui/index.html >/dev/null
+          curl --fail --silent http://127.0.0.1:8088/openapi.yaml >/dev/null
+          node scripts/demo-race.mjs
+      - name: Apagar los contenedores de prueba
+        if: always()
+        run: docker compose down

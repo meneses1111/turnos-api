@@ -6,6 +6,19 @@ API REST para reservar salas compartidas en bloques de 30 minutos. Cuando dos us
 
 [Contrato OpenAPI](src/main/resources/static/openapi.yaml) · [Migración de base de datos](src/main/resources/db/migration/V1__resources_and_reservations.sql) · [Pruebas de integración](src/test/java/dev/portafolio/turnos/BookingIntegrationTest.java)
 
+## Demo con PostgreSQL
+
+Desde la raíz del proyecto, inicia la pila con Docker Compose. Usa una contraseña exclusiva para esta base de demostración.
+
+```powershell
+$env:TURNOS_DB_PASSWORD = Read-Host 'Contraseña de la base de demostración' -MaskInput
+docker compose up --build -d
+```
+
+Abre [Swagger UI](http://127.0.0.1:8088/swagger-ui/index.html) para explorar y ejecutar las rutas. Con Node.js ejecuta `node scripts/demo-race.mjs` para enviar dos solicitudes para el mismo turno, consultar la única reserva aceptada y comprobar que ya no aparece como libre.
+
+Detén la API y la base con `docker compose down`. La base de demostración queda guardada en el volumen de Compose.
+
 ## Flujo y reglas
 
 1. `GET /api/v1/resources` lista las salas. La migración carga Sala Norte y Sala Sur como datos de ejemplo.

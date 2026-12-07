@@ -1,0 +1,26 @@
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: turnos
+      POSTGRES_USER: turnos
+      POSTGRES_PASSWORD: ${TURNOS_DB_PASSWORD:?Define TURNOS_DB_PASSWORD}
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "turnos", "-d", "turnos"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+    volumes:
+      - turnos-db:/var/lib/postgresql
+  turnos:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      TURNOS_DB_URL: jdbc:postgresql://postgres:5432/turnos
+      TURNOS_DB_PASSWORD: ${TURNOS_DB_PASSWORD:?Define TURNOS_DB_PASSWORD}
+    ports:
+      - "127.0.0.1:8088:8080"
+volumes:
+  turnos-db:
