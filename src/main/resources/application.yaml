@@ -11,3 +11,7 @@ spring:
 server:
   address: ${TURNOS_BIND_ADDRESS:127.0.0.1}
   port: ${TURNOS_PORT:8080}
+springdoc:
+  swagger-ui:
+    url: /openapi.yaml
+    disable-swagger-default-url: true

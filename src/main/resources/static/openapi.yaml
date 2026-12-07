@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Turnos API
-  version: 0.1.0
+  version: 0.2.0
   description: Reservas de salas en turnos de 30 minutos, en hora de Colombia.
 servers:
   - url: /api/v1
