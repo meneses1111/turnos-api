@@ -2,9 +2,11 @@ spring:
   application:
     name: turnos-api
   datasource:
-    url: ${TURNOS_DB_URL:jdbc:postgresql://127.0.0.1:5432/turnos}
+    url: ${TURNOS_DB_URL:jdbc:postgresql://${TURNOS_DB_HOST:127.0.0.1}:${TURNOS_DB_PORT:5432}/${TURNOS_DB_NAME:turnos}?currentSchema=${TURNOS_DB_SCHEMA:public}}
     username: ${TURNOS_DB_USER:turnos}
     password: ${TURNOS_DB_PASSWORD}
+  flyway:
+    default-schema: ${TURNOS_DB_SCHEMA:public}
   mvc:
     problemdetails:
       enabled: true
