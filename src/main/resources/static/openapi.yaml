@@ -74,6 +74,8 @@ paths:
           $ref: '#/components/responses/BadRequest'
         '404':
           $ref: '#/components/responses/NotFound'
+        '403':
+          description: La instancia se configuró para consulta pública
         '409':
           description: El turno ya está reservado
           content:
